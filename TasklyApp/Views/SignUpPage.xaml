@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TasklyApp.Views.SignUpPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource CardBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,60,32,32" Spacing="0" VerticalOptions="Center">
+
+            <Border BackgroundColor="{StaticResource BrandLight}"
+                    StrokeShape="RoundRectangle 20"
+                    Stroke="Transparent"
+                    WidthRequest="100" HeightRequest="100"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,40">
+                <Label Text="👤" FontSize="44"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <Label Text="Create account" FontSize="28" FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center" Margin="0,0,0,8" />
+
+            <Label Text="Start organizing your day" FontSize="14"
+                   TextColor="{StaticResource TextSub}"
+                   HorizontalOptions="Center" Margin="0,0,0,32" />
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    BackgroundColor="{StaticResource PageBg}" Margin="0,0,0,12">
+                <Entry x:Name="UsernameEntry" Placeholder="Username"
+                       Keyboard="Default" Margin="4,0" />
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    BackgroundColor="{StaticResource PageBg}" Margin="0,0,0,12">
+                <Entry x:Name="EmailEntry" Placeholder="Email address"
+                       Keyboard="Email" Margin="4,0" />
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    BackgroundColor="{StaticResource PageBg}" Margin="0,0,0,12">
+                <Entry x:Name="PasswordEntry" Placeholder="Password"
+                       IsPassword="True" Margin="4,0" />
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    BackgroundColor="{StaticResource PageBg}" Margin="0,0,0,20">
+                <Entry x:Name="ConfirmPasswordEntry" Placeholder="Confirm password"
+                       IsPassword="True" Margin="4,0" />
+            </Border>
+
+            <Button Text="Sign up" Style="{StaticResource PrimaryButton}"
+                    Clicked="OnSignUpClicked" Margin="0,0,0,10" />
+
+            <Button Text="Sign in instead" Style="{StaticResource SecondaryButton}"
+                    Clicked="OnSignInClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

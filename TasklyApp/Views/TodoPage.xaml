@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TasklyApp.Models"
+             xmlns:converters="clr-namespace:TasklyApp.Converters"
+             x:Class="TasklyApp.Views.TodoPage"
+             Title="To Do"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ContentPage.Resources>
+        <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*">
+
+        <ListView x:Name="TodoListView"
+                  Grid.Row="0"
+                  SelectionMode="Single"
+                  ItemSelected="OnItemSelected"
+                  SeparatorVisibility="None"
+                  HasUnevenRows="True"
+                  BackgroundColor="Transparent"
+                  Margin="0,8,0,0">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:ToDoClass">
+                    <ViewCell>
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                StrokeShape="RoundRectangle 14"
+                                Stroke="{StaticResource BorderColor}"
+                                Margin="16,4">
+                            <Grid ColumnDefinitions="*,Auto,Auto" Padding="14,12">
+
+                                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding item_name}" FontSize="15" FontAttributes="Bold"
+                                           TextColor="{StaticResource TextPrimary}" />
+                                    <Label Text="{Binding item_description}" FontSize="12"
+                                           TextColor="{StaticResource TextSub}"
+                                           IsVisible="{Binding item_description, Converter={StaticResource StringNotEmptyConverter}}" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1" Text="🗑" FontSize="16"
+                                        BackgroundColor="Transparent"
+                                        CommandParameter="{Binding item_id}"
+                                        Clicked="OnDeleteClicked"
+                                        WidthRequest="40" HeightRequest="40"
+                                        Padding="0" />
+
+                                <Button Grid.Column="2" Text="✓" FontSize="18"
+                                        TextColor="{StaticResource GreenAccent}"
+                                        BackgroundColor="Transparent"
+                                        CommandParameter="{Binding item_id}"
+                                        Clicked="OnCompleteClicked"
+                                        WidthRequest="40" HeightRequest="40"
+                                        Padding="0" />
+                            </Grid>
+                        </Border>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- FAB -->
+        <Button Grid.Row="0"
+                Text="+" FontSize="28" TextColor="White"
+                BackgroundColor="{StaticResource Brand}"
+                CornerRadius="16"
+                WidthRequest="56" HeightRequest="56"
+                Padding="0"
+                HorizontalOptions="End" VerticalOptions="End"
+                Margin="0,0,20,20"
+                Clicked="OnAddClicked"
+                ZIndex="10" />
+
+    </Grid>
+</ContentPage>

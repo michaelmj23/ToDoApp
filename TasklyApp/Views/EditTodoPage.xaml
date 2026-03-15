@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TasklyApp.Views.EditTodoPage"
+             Title="Edit"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,20" Spacing="12">
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    BackgroundColor="{StaticResource CardBg}">
+                <Entry x:Name="TitleEntry" Keyboard="Default" Margin="4,0" />
+            </Border>
+
+            <Label Text="Details" FontSize="12" TextColor="{StaticResource GrayText}"
+                   Margin="4,4,0,0" />
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    BackgroundColor="{StaticResource CardBg}">
+                <Editor x:Name="DetailsEntry"
+                        Keyboard="Default"
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="120"
+                        FontSize="14"
+                        TextColor="{StaticResource TextPrimary}"
+                        PlaceholderColor="{StaticResource GrayText}"
+                        Margin="8,8" />
+            </Border>
+
+            <Button Text="Update" Style="{StaticResource PrimaryButton}"
+                    Clicked="OnUpdateClicked" Margin="0,8,0,0" />
+
+            <Button Text="Complete" Style="{StaticResource GreenButton}"
+                    Clicked="OnCompleteClicked" />
+
+            <Button Text="Delete" Style="{StaticResource RedButton}"
+                    Clicked="OnDeleteClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
