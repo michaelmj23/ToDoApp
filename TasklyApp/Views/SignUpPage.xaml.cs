@@ -1,39 +1,64 @@
-namespace TasklyApp.Views
+using TasklyApp.Services;
+using ToDoMauiApp.Services;
+
+namespace TasklyApp.Views;
+
+public partial class SignUpPage : ContentPage
 {
-    public partial class SignUpPage : ContentPage
+    private readonly ApiService _apiService;
+
+    public SignUpPage()
     {
-        public SignUpPage()
+        InitializeComponent();
+        _apiService = Application.Current?.Handler?.MauiContext?.Services.GetService<ApiService>()
+                     ?? new ApiService();
+    }
+
+    private async void OnSignUpClicked(object? sender, EventArgs e)
+    {
+        string firstName = FirstNameEntry.Text?.Trim() ?? string.Empty;
+        string lastName = LastNameEntry.Text?.Trim() ?? string.Empty;
+        string email = EmailEntry.Text?.Trim() ?? string.Empty;
+        string password = PasswordEntry.Text ?? string.Empty;
+        string confirmPassword = ConfirmPasswordEntry.Text ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(firstName) ||
+            string.IsNullOrWhiteSpace(lastName) ||
+            string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(password) ||
+            string.IsNullOrWhiteSpace(confirmPassword))
         {
-            InitializeComponent();
+            await DisplayAlert("Missing Input", "Please complete all fields.", "OK");
+            return;
         }
 
-        async void OnSignUpClicked(object sender, EventArgs e)
+        if (password != confirmPassword)
         {
-            if (string.IsNullOrWhiteSpace(UsernameEntry.Text) ||
-                string.IsNullOrWhiteSpace(EmailEntry.Text) ||
-                string.IsNullOrWhiteSpace(PasswordEntry.Text) ||
-                string.IsNullOrWhiteSpace(ConfirmPasswordEntry.Text))
-            {
-                await DisplayAlert("Error", "Please fill in all fields.", "OK");
-                return;
-            }
-
-            if (PasswordEntry.Text != ConfirmPasswordEntry.Text)
-            {
-                await DisplayAlert("Error", "Passwords do not match.", "OK");
-                return;
-            }
-
-            AppData.CurrentUserName = UsernameEntry.Text.Trim();
-            AppData.CurrentUserEmail = EmailEntry.Text.Trim();
-
-            if (Application.Current?.Windows[0] is Window window)
-                window.Page = new AppShell();
+            await DisplayAlert("Password Error", "Passwords do not match.", "OK");
+            return;
         }
 
-        async void OnSignInClicked(object sender, EventArgs e)
+        SignUpButton.IsEnabled = false;
+        SignUpButton.Text = "Creating account...";
+
+        var result = await _apiService.SignUpAsync(firstName, lastName, email, password, confirmPassword);
+
+        SignUpButton.IsEnabled = true;
+        SignUpButton.Text = "Sign Up";
+
+        if (result.Success)
         {
+            await DisplayAlert("Success", result.Message, "OK");
             await Navigation.PopAsync();
         }
+        else
+        {
+            await DisplayAlert("Sign Up Failed", result.Message, "OK");
+        }
+    }
+
+    private async void OnBackToSignInClicked(object? sender, EventArgs e)
+    {
+        await Navigation.PopAsync();
     }
 }

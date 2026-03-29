@@ -1,23 +1,41 @@
-namespace TasklyApp.Views
+using System.Xml;
+using ToDoMauiApp.Services;
+
+namespace ToDoMauiApp.Views;
+
+public partial class ProfilePage : ContentPage
 {
-    public partial class ProfilePage : ContentPage
+    private readonly SessionService _sessionService;
+
+    public ProfilePage()
     {
-        public ProfilePage()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        _sessionService = Application.Current?.Handler?.MauiContext?.Services.GetService<SessionService>()
+                          ?? new SessionService();
+    }
 
-        protected override void OnAppearing()
-        {
-            base.OnAppearing();
-            NameLabel.Text = AppData.CurrentUserName;
-            EmailLabel.Text = AppData.CurrentUserEmail;
-        }
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
 
-        void OnSignOutClicked(object sender, EventArgs e)
+        if (_sessionService.CurrentUser != null)
         {
-            if (Application.Current?.Windows[0] is Window window)
-                window.Page = new NavigationPage(new SignInPage());
+            NameLabel.Text = $"Name: {_sessionService.CurrentUser.fname} {_sessionService.CurrentUser.lname}";
+            EmailLabel.Text = $"Email: {_sessionService.CurrentUser.email}";
         }
+        else
+        {
+            NameLabel.Text = "Name:";
+            EmailLabel.Text = "Email:";
+        }
+    }
+
+    private async void OnLogoutClicked(object? sender, EventArgs e)
+    {
+        bool confirm = await DisplayAlert("Logout", "Do you want to logout?", "Yes", "No");
+        if (!confirm) return;
+
+        _sessionService.Clear();
+        Application.Current!.MainPage = new NavigationPage(new SignInPage());
     }
 }

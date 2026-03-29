@@ -1,49 +1,47 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TasklyApp.Views.SignInPage"
-             NavigationPage.HasNavigationBar="False"
-             BackgroundColor="{StaticResource CardBg}">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TasklyApp.Views.SignInPage"
+    Title="Sign In"
+    BackgroundColor="{StaticResource PageBg}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="32,60,32,32" Spacing="0" VerticalOptions="Center">
+        <VerticalStackLayout Padding="24" Spacing="12" VerticalOptions="Center">
 
-            <Border BackgroundColor="{StaticResource BrandLight}"
-                    StrokeShape="RoundRectangle 20"
-                    Stroke="Transparent"
-                    WidthRequest="100" HeightRequest="100"
-                    HorizontalOptions="Center"
-                    Margin="0,0,0,40">
-                <Label Text="✓" FontSize="48" TextColor="{StaticResource Brand}"
-                       HorizontalOptions="Center" VerticalOptions="Center" />
+            <Label
+                Text="To Do App"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="{StaticResource PrimaryColor}"
+                HorizontalOptions="Center" />
+
+            <Border Stroke="#DDDDDD" StrokeThickness="1" BackgroundColor="White" Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Email" />
+                    <Entry x:Name="EmailEntry" Placeholder="Enter email" Keyboard="Email" />
+
+                    <Label Text="Password" />
+                    <Entry x:Name="PasswordEntry" Placeholder="Enter password" IsPassword="True" />
+
+                    <Button
+                        x:Name="SignInButton"
+                        Text="Sign In"
+                        BackgroundColor="{StaticResource PrimaryColor}"
+                        TextColor="White"
+                        Clicked="OnSignInClicked" />
+
+                    <Button
+                        Text="Go to Sign Up"
+                        BackgroundColor="#64748B"
+                        TextColor="White"
+                        Clicked="OnGoToSignUpClicked" />
+                </VerticalStackLayout>
             </Border>
-
-            <Label Text="Welcome back" FontSize="28" FontAttributes="Bold"
-                   TextColor="{StaticResource TextPrimary}"
-                   HorizontalOptions="Center" Margin="0,0,0,8" />
-
-            <Label Text="Sign in to manage your tasks" FontSize="14"
-                   TextColor="{StaticResource TextSub}"
-                   HorizontalOptions="Center" Margin="0,0,0,32" />
-
-            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
-                    BackgroundColor="{StaticResource PageBg}" Margin="0,0,0,12">
-                <Entry x:Name="EmailEntry" Placeholder="Email address"
-                       Keyboard="Email" Margin="4,0" />
-            </Border>
-
-            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
-                    BackgroundColor="{StaticResource PageBg}" Margin="0,0,0,20">
-                <Entry x:Name="PasswordEntry" Placeholder="Password"
-                       IsPassword="True" Margin="4,0" />
-            </Border>
-
-            <Button Text="Sign in" Style="{StaticResource PrimaryButton}"
-                    Clicked="OnSignInClicked" Margin="0,0,0,10" />
-
-            <Button Text="Create account" Style="{StaticResource SecondaryButton}"
-                    Clicked="OnSignUpClicked" />
-
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

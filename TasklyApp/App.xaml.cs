@@ -1,15 +1,13 @@
-﻿namespace TasklyApp
-{
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+﻿using TasklyApp.Views;
+using ToDoMauiApp.Views;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new NavigationPage(new Views.SignInPage()));
-        }
+namespace TasklyApp;
+
+public partial class App : Application
+{
+    public App()
+    {
+        InitializeComponent();
+        MainPage = new NavigationPage(new SignInPage());
     }
 }
