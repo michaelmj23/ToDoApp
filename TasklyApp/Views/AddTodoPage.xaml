@@ -11,7 +11,9 @@
             <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
                     BackgroundColor="{StaticResource CardBg}">
                 <Entry x:Name="TitleEntry" Placeholder="Title"
-                       Keyboard="Default" Margin="4,0" />
+                       Keyboard="Default" Margin="4,0"
+                       TextColor="{StaticResource TextPrimary}"
+                       PlaceholderColor="{StaticResource GrayText}" />
             </Border>
 
             <Label Text="Details" FontSize="12" TextColor="{StaticResource GrayText}"
