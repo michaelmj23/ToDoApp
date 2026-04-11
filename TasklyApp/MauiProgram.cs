@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using TasklyApp.Services;
-using ToDoMauiApp.Services;
 
 namespace TasklyApp;
 

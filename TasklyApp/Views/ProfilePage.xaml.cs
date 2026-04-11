@@ -1,7 +1,6 @@
-using System.Xml;
-using ToDoMauiApp.Services;
+using TasklyApp.Services;
 
-namespace ToDoMauiApp.Views;
+namespace TasklyApp.Views;
 
 public partial class ProfilePage : ContentPage
 {
@@ -30,7 +29,7 @@ public partial class ProfilePage : ContentPage
         }
     }
 
-    private async void OnLogoutClicked(object? sender, EventArgs e)
+    private async void OnSignOutClicked(object? sender, EventArgs e)
     {
         bool confirm = await DisplayAlert("Logout", "Do you want to logout?", "Yes", "No");
         if (!confirm) return;
