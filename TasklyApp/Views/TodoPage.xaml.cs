@@ -9,14 +9,12 @@ namespace TasklyApp.Views
             InitializeComponent();
         }
 
-        protected override void OnAppearing()
+        protected override async void OnAppearing()
         {
             base.OnAppearing();
-            Dispatcher.Dispatch(() =>
-            {
-                TodoListView.ItemsSource = null;
-                TodoListView.ItemsSource = AppData.TodoItems;
-            });
+            await Task.Delay(100);
+            TodoListView.ItemsSource = null;
+            TodoListView.ItemsSource = AppData.TodoItems;
         }
 
         async void OnAddClicked(object sender, EventArgs e)

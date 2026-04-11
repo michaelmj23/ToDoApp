@@ -13,22 +13,20 @@ public partial class ProfilePage : ContentPage
                           ?? new SessionService();
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        Dispatcher.Dispatch(() =>
+        await Task.Delay(100);
+        if (_sessionService.CurrentUser != null)
         {
-            if (_sessionService.CurrentUser != null)
-            {
-                NameLabel.Text = $"Name: {_sessionService.CurrentUser.fname} {_sessionService.CurrentUser.lname}";
-                EmailLabel.Text = $"Email: {_sessionService.CurrentUser.email}";
-            }
-            else
-            {
-                NameLabel.Text = "Name:";
-                EmailLabel.Text = "Email:";
-            }
-        });
+            NameLabel.Text = $"Name: {_sessionService.CurrentUser.fname} {_sessionService.CurrentUser.lname}";
+            EmailLabel.Text = $"Email: {_sessionService.CurrentUser.email}";
+        }
+        else
+        {
+            NameLabel.Text = "Name:";
+            EmailLabel.Text = "Email:";
+        }
     }
 
     private async void OnSignOutClicked(object? sender, EventArgs e)
