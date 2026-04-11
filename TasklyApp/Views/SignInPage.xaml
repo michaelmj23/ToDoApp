@@ -23,10 +23,18 @@
 
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Email" />
-                    <Entry x:Name="EmailEntry" Placeholder="Enter email" Keyboard="Email" />
+                    <Border Stroke="#DDDDDD" StrokeThickness="1" BackgroundColor="#F5F6FA" Padding="4,0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <Entry x:Name="EmailEntry" Placeholder="Enter email" Keyboard="Email"
+                               BackgroundColor="Transparent" TextColor="#1A1A2E" PlaceholderColor="#9CA3AF" />
+                    </Border>
 
                     <Label Text="Password" />
-                    <Entry x:Name="PasswordEntry" Placeholder="Enter password" IsPassword="True" />
+                    <Border Stroke="#DDDDDD" StrokeThickness="1" BackgroundColor="#F5F6FA" Padding="4,0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <Entry x:Name="PasswordEntry" Placeholder="Enter password" IsPassword="True"
+                               BackgroundColor="Transparent" TextColor="#1A1A2E" PlaceholderColor="#9CA3AF" />
+                    </Border>
 
                     <Button
                         x:Name="SignInButton"
