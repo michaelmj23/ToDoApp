@@ -19,7 +19,8 @@ public class ApiService
     {
         _httpClient = new HttpClient
         {
-            BaseAddress = new Uri(BaseUrl)
+            BaseAddress = new Uri(BaseUrl),
+            Timeout = TimeSpan.FromSeconds(15)
         };
     }
 
