@@ -12,8 +12,11 @@ namespace TasklyApp.Views
         protected override void OnAppearing()
         {
             base.OnAppearing();
-            CompletedListView.ItemsSource = null;
-            CompletedListView.ItemsSource = AppData.CompletedItems;
+            Dispatcher.Dispatch(() =>
+            {
+                CompletedListView.ItemsSource = null;
+                CompletedListView.ItemsSource = AppData.CompletedItems;
+            });
         }
 
         async void OnItemSelected(object sender, SelectedItemChangedEventArgs e)

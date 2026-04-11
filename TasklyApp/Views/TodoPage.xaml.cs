@@ -12,8 +12,11 @@ namespace TasklyApp.Views
         protected override void OnAppearing()
         {
             base.OnAppearing();
-            TodoListView.ItemsSource = null;
-            TodoListView.ItemsSource = AppData.TodoItems;
+            Dispatcher.Dispatch(() =>
+            {
+                TodoListView.ItemsSource = null;
+                TodoListView.ItemsSource = AppData.TodoItems;
+            });
         }
 
         async void OnAddClicked(object sender, EventArgs e)
