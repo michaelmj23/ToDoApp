@@ -13,7 +13,7 @@
                 Text="To Do App"
                 FontSize="30"
                 FontAttributes="Bold"
-                TextColor="{StaticResource PrimaryColor}"
+                TextColor="{StaticResource Brand}"
                 HorizontalOptions="Center" />
 
             <Border Stroke="#DDDDDD" StrokeThickness="1" BackgroundColor="White" Padding="20">
@@ -31,7 +31,7 @@
                     <Button
                         x:Name="SignInButton"
                         Text="Sign In"
-                        BackgroundColor="{StaticResource PrimaryColor}"
+                        BackgroundColor="{StaticResource Brand}"
                         TextColor="White"
                         Clicked="OnSignInClicked" />
 
