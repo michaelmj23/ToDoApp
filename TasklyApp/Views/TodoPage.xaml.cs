@@ -12,6 +12,9 @@ namespace TasklyApp.Views
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+            var items = await AppData.Api.GetItemsAsync("active", AppData.CurrentUserId);
+            AppData.TodoItems.Clear();
+            foreach (var item in items) AppData.TodoItems.Add(item);
             await Task.Delay(100);
             TodoListView.ItemsSource = null;
             TodoListView.ItemsSource = AppData.TodoItems;
@@ -31,30 +34,42 @@ namespace TasklyApp.Views
 
         async void OnDeleteClicked(object sender, EventArgs e)
         {
-            if (sender is Button btn && btn.CommandParameter is int id)
-            {
-                bool confirm = await DisplayAlert("Delete Task", "Are you sure you want to delete this task?", "Delete", "Cancel");
-                if (!confirm) return;
+            if (sender is not Button btn || btn.CommandParameter is not int id) return;
+            bool confirm = await DisplayAlert("Delete Task", "Are you sure you want to delete this task?", "Delete", "Cancel");
+            if (!confirm) return;
 
+            var (success, message) = await AppData.Api.DeleteItemAsync(id);
+            if (success)
+            {
                 var item = AppData.TodoItems.FirstOrDefault(t => t.item_id == id);
                 if (item != null) AppData.TodoItems.Remove(item);
+            }
+            else
+            {
+                await DisplayAlert("Error", message, "OK");
             }
         }
 
         async void OnCompleteClicked(object sender, EventArgs e)
         {
-            if (sender is Button btn && btn.CommandParameter is int id)
-            {
-                bool confirm = await DisplayAlert("Complete Task", "Mark this task as completed?", "Yes", "No");
-                if (!confirm) return;
+            if (sender is not Button btn || btn.CommandParameter is not int id) return;
+            bool confirm = await DisplayAlert("Complete Task", "Mark this task as completed?", "Yes", "No");
+            if (!confirm) return;
 
+            var (success, message) = await AppData.Api.ChangeStatusAsync(id, "inactive");
+            if (success)
+            {
                 var item = AppData.TodoItems.FirstOrDefault(t => t.item_id == id);
                 if (item != null)
                 {
                     AppData.TodoItems.Remove(item);
-                    item.status = "completed";
+                    item.status = "inactive";
                     AppData.CompletedItems.Add(item);
                 }
+            }
+            else
+            {
+                await DisplayAlert("Error", message, "OK");
             }
         }
     }

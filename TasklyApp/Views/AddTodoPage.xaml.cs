@@ -1,5 +1,3 @@
-using TasklyApp.Models;
-
 namespace TasklyApp.Views
 {
     public partial class AddTodoPage : ContentPage
@@ -20,17 +18,20 @@ namespace TasklyApp.Views
             bool confirm = await DisplayAlert("Add Task", $"Add \"{TitleEntry.Text.Trim()}\" to your tasks?", "Add", "Cancel");
             if (!confirm) return;
 
-            var newItem = new ToDoClass
-            {
-                item_id = AppData.NextId(),
-                item_name = TitleEntry.Text.Trim(),
-                item_description = DetailsEntry.Text?.Trim() ?? "",
-                status = "todo",
-                user_id = 1
-            };
+            var (success, message, item) = await AppData.Api.AddItemAsync(
+                TitleEntry.Text.Trim(),
+                DetailsEntry.Text?.Trim() ?? "",
+                AppData.CurrentUserId);
 
-            AppData.TodoItems.Add(newItem);
-            await Navigation.PopAsync();
+            if (success && item != null)
+            {
+                AppData.TodoItems.Add(item);
+                await Navigation.PopAsync();
+            }
+            else
+            {
+                await DisplayAlert("Error", message, "OK");
+            }
         }
     }
 }
