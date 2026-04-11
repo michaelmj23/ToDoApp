@@ -44,6 +44,8 @@ public partial class SignInPage : ContentPage
         }
 
         _sessionService.SetUser(result.User);
+        AppData.CurrentUserName = $"{result.User.fname} {result.User.lname}";
+        AppData.CurrentUserEmail = result.User.email;
 
         Application.Current!.MainPage = new MainTabPage();
     }
