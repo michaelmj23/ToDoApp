@@ -4,28 +4,21 @@ namespace TasklyApp.Views;
 
 public partial class ProfilePage : ContentPage
 {
-    private readonly SessionService _sessionService;
-
     public ProfilePage()
     {
         InitializeComponent();
-        _sessionService = Application.Current?.Handler?.MauiContext?.Services.GetService<SessionService>()
-                          ?? new SessionService();
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         await Task.Delay(100);
-        if (_sessionService.CurrentUser != null)
+
+        var sessionService = Handler?.MauiContext?.Services.GetService<SessionService>();
+        if (sessionService?.CurrentUser != null)
         {
-            NameLabel.Text = $"Name: {_sessionService.CurrentUser.fname} {_sessionService.CurrentUser.lname}";
-            EmailLabel.Text = $"Email: {_sessionService.CurrentUser.email}";
-        }
-        else
-        {
-            NameLabel.Text = "Name:";
-            EmailLabel.Text = "Email:";
+            NameLabel.Text = $"Name: {sessionService.CurrentUser.fname} {sessionService.CurrentUser.lname}";
+            EmailLabel.Text = $"Email: {sessionService.CurrentUser.email}";
         }
     }
 
@@ -34,7 +27,8 @@ public partial class ProfilePage : ContentPage
         bool confirm = await DisplayAlert("Logout", "Do you want to logout?", "Yes", "No");
         if (!confirm) return;
 
-        _sessionService.Clear();
+        var sessionService = Handler?.MauiContext?.Services.GetService<SessionService>();
+        sessionService?.Clear();
         Application.Current!.MainPage = new NavigationPage(new SignInPage());
     }
 }
