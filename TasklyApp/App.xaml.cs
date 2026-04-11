@@ -1,5 +1,4 @@
 ﻿using TasklyApp.Views;
-using ToDoMauiApp.Views;
 
 namespace TasklyApp;
 
