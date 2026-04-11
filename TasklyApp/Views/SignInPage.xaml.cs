@@ -45,11 +45,6 @@ public partial class SignInPage : ContentPage
 
         _sessionService.SetUser(result.User);
 
-        await DisplayAlert(
-            "Success",
-            $"Welcome, {result.User.fname} {result.User.lname}",
-            "OK");
-
         Application.Current!.MainPage = new MainTabPage();
     }
 
